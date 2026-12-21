@@ -163,6 +163,7 @@ function frame(now) {
     accumulator += Math.max(0, now - lastTime);
     lastTime = now;
     if (accumulator > 1000) {
+      accumulator = 0;
       pause();
     } else {
       while (accumulator >= TICK_MS && state === "playing") {
