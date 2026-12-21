@@ -160,9 +160,9 @@ function press(key, action) {
 
 function frame(now) {
   if (state === "playing") {
-    accumulator += Math.max(0, now - lastTime);
+    accumulator += Math.min(250, Math.max(0, now - lastTime));
     lastTime = now;
-    if (accumulator > 1000) {
+    if (document.hidden) {
       accumulator = 0;
       pause();
     } else {
