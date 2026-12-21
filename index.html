@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111334">
+<title>КвантоБлок · Тренировка</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="brand"><i aria-hidden="true"></i>Кванто<span>Блок</span></div>
+<span class="mode">Тренировка</span></header>
+<main>
+<section id="setup">
+  <div class="hero">
+    <div class="art" aria-hidden="true" id="art"></div>
+    <h1>Кванто<span>Блок</span></h1>
+    <p>Собирай линии и набирай очки. Чем выше уровень, тем быстрее падают фигуры.</p>
+  </div>
+  <form class="card" id="player-form" autocomplete="off">
+    <h2>Начать игру</h2>
+    <p class="hint">Тренируйся без ограничения попыток. Результат увидишь только ты.</p>
+    <label>Фамилия<input name="surname" placeholder="Например, Орлов" maxlength="50" required></label>
+    <label>Имя<input name="name" placeholder="Например, Илья" maxlength="50" required></label>
+    <div class="pair">
+      <label>Класс<select name="grade" required><option value="">Выбрать</option></select></label>
+      <label>Буква класса<input name="letter" placeholder="А" maxlength="1" pattern="[А-ЯЁа-яё]" required></label>
+    </div>
+    <button class="primary" id="start">Начать партию →</button>
+    <button type="button" id="change-player" class="link" hidden>Сменить игрока</button>
+  </form>
+</section>
+<section id="arena" hidden>
+  <div class="stage" id="stage">
+    <canvas id="board" width="300" height="600" aria-label="Поле 10 на 20 клеток"></canvas>
+  </div>
+  <aside>
+    <p id="round-label">Тренировка</p>
+    <div class="metrics">
+      <div>Очки<strong id="score">0</strong></div>
+      <div>Уровень<strong id="level">1</strong></div>
+      <div>Линии<strong id="lines">0</strong></div>
+    </div>
+    <div class="preview">Следующая<canvas width="128" height="84" id="next"></canvas></div>
+    <button id="pause" aria-label="Пауза">Ⅱ <span>Пауза</span></button>
+    <div class="keys"><h3>Управление</h3>
+      <p><kbd>← →</kbd>Движение</p><p><kbd>↑</kbd>Поворот</p><p><kbd>↓</kbd>Ускорение</p>
+      <p><kbd>Пробел</kbd>Сброс</p><p><kbd>Esc</kbd>Пауза</p>
+    </div>
+  </aside>
+  <div class="controls">
+    <button data-action="L"><b>←</b>Влево</button>
+    <button data-action="R"><b>→</b>Вправо</button>
+    <button data-action="V"><b>↻</b>Поворот</button>
+    <button data-action="D"><b>↓</b>Вниз</button>
+    <button data-action="C"><b>⇊</b>Сброс</button>
+  </div>
+</section>
+<section id="pause-overlay" class="overlay" hidden>
+  <div class="card"><h2>Пауза</h2>
+    <button class="primary" id="resume">Продолжить</button>
+    <button class="link" id="exit-game">Покинуть партию</button>
+  </div>
+</section>
+<section id="result-overlay" class="overlay" hidden>
+  <div class="card"><h2>Твой результат</h2>
+    <div class="total"><strong id="final-score">0</strong> очков</div>
+    <p class="pair"><span id="final-level"></span><span id="final-lines"></span></p>
+    <p>Время размещения фигуры <strong id="final-time"></strong></p>
+    <p id="player-result"></p>
+    <button id="again" class="primary">Играть ещё</button>
+    <button id="change-after" class="link">Сменить игрока</button>
+  </div>
+</section>
+</main>
+<script type="module" src="./ui.js"></script>
+</body></html>
